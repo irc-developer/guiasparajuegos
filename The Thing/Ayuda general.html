@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Ayuda general.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="montaje">Montaje</h1>
+<p>Notación: N = número de jugadores.</p>
+<ol>
+<li>Poner Tabla Clima según jugadores.</li>
+<li>Rellenar <em>Generador</em> al máximo y <em>Calderas</em> con 4 fichas de <strong>Combustible</strong>.</li>
+<li><em>Despensa</em>: 16 fichas.</li>
+<li>Revela la primera carta de ubicación para poner la ficha de líder (no perreras).</li>
+<li>1 Ficha de daño en <em>Cobertizo</em> y N-2 en <em>Helicóptero de Base</em>.</li>
+<li>Montaje según jugadores: (ver tablas)</li>
+<li><em>Sala de Radio</em>: N daños.</li>
+<li>Bolsa Laboratorio (verde): fichas de sangre (verde) 2N. Fichas fracaso (negras) 3N.</li>
+<li>Barajar cartas de acción.</li>
+<li>Jugadores: personaje, ficha sospecha (transparente), 3 fichas de contagio, 2 cartas de rol, 2 cartas de acción aleatorias.</li>
+<li>Determinar alien: Coger ficha perro contagiado y N-1 perros no contagiados, se dan a los jugadores, coge su rol correspondiente y lo pone debajo de la ficha.</li>
+<li>Fichas de perro a la bolsa contagio (rosa).</li>
+<li>El resto del daño en <em>Sala de Operaciones</em>.</li>
+<li>Los perros quedan a parte y en la última fase del primer turno <strong>entrarán</strong> libres.</li>
+<li>Resto de fichas a un lado.</li>
+<li>Empieza el último que vio The Thing.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Cartas</th>
+<th style="text-align:center">&gt;=5</th>
+<th style="text-align:center">6</th>
+<th style="text-align:center">7</th>
+<th style="text-align:center">8</th>
+<th style="text-align:center">Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Armas CaC</td>
+<td style="text-align:center">3</td>
+<td style="text-align:center">4</td>
+<td style="text-align:center">4</td>
+<td style="text-align:center">4</td>
+<td style="text-align:center">Exilia y evita un único Encuentro H</td>
+</tr>
+<tr>
+<td>Dinamitas/Molotov</td>
+<td style="text-align:center">3</td>
+<td style="text-align:center">3</td>
+<td style="text-align:center">3</td>
+<td style="text-align:center">4</td>
+<td style="text-align:center">Descarta primera CA y descártala: quema ubicación // elimina una ficha FA</td>
+</tr>
+<tr>
+<td>Lanzallamas</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center">2</td>
+<td style="text-align:center">Seis cargas. Igual que Dinamita/Molotov pero descartando una carga. Gasta carga: evita 1 Encuentro H</td>
+</tr>
+<tr>
+<td>Pistola</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center">2</td>
+<td style="text-align:center">2</td>
+<td style="text-align:center">Siempre puedes evitar un encuentro H.</td>
+</tr>
+<tr>
+<td><em>Cable</em></td>
+<td style="text-align:center">1</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center">2</td>
+<td style="text-align:center">2</td>
+<td style="text-align:center">Permite hacer Test B con lanzallamas.</td>
+</tr>
+<tr>
+<td><em>Combustible</em></td>
+<td style="text-align:center">2</td>
+<td style="text-align:center">2</td>
+<td style="text-align:center">3</td>
+<td style="text-align:center">4</td>
+<td style="text-align:center">+1 FC AL en tu U (AG)</td>
+</tr>
+<tr>
+<td><em>Herramienta</em></td>
+<td style="text-align:center">2</td>
+<td style="text-align:center">2</td>
+<td style="text-align:center">3</td>
+<td style="text-align:center">3</td>
+<td style="text-align:center">Repara 1D en U (AG)</td>
+</tr>
+<tr>
+<td><em>Linterna</em></td>
+<td style="text-align:center">2</td>
+<td style="text-align:center">3</td>
+<td style="text-align:center">3</td>
+<td style="text-align:center">3</td>
+<td style="text-align:center">Ignora la Oscuridad</td>
+</tr>
+<tr>
+<td><em>Llave</em></td>
+<td style="text-align:center">2</td>
+<td style="text-align:center">2</td>
+<td style="text-align:center">2</td>
+<td style="text-align:center">2</td>
+<td style="text-align:center">Permite arrancar el quitanieves o la</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Combustible</th>
+<th style="text-align:center">4</th>
+<th style="text-align:center">5</th>
+<th style="text-align:center">6</th>
+<th style="text-align:center">7</th>
+<th style="text-align:center">8</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Almacén</td>
+<td style="text-align:center">10</td>
+<td style="text-align:center">10</td>
+<td style="text-align:center">14</td>
+<td style="text-align:center">18</td>
+<td style="text-align:center">18</td>
+</tr>
+<tr>
+<td>Reserva Externa</td>
+<td style="text-align:center">3</td>
+<td style="text-align:center">4</td>
+<td style="text-align:center">5</td>
+<td style="text-align:center">6</td>
+<td style="text-align:center">7</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Ubicación</th>
+<th style="text-align:center">Daños</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Helicóptero de Base</td>
+<td style="text-align:center">N-2</td>
+</tr>
+<tr>
+<td>Cobertizo</td>
+<td style="text-align:center">1</td>
+</tr>
+<tr>
+<td>Sala de Radio</td>
+<td style="text-align:center">N</td>
+</tr>
+</tbody>
+</table>
+<h1 id="condiciones-de-victoria">CONDICIONES DE VICTORIA</h1>
+<ul>
+<li>H: <strong>TODOS</strong> deben escapar desde quitanieves, helicóptero de la Base o con Helicóptero de Rescate SIN NINGÚN A CON ELLOS. En Quitanieves y el Helicóptero de la Base el que tenga las llaves sube primero y permite a los siguientes subir. Cuando otro sube, revela su rol automáticamente. En HELICOPTERO DE RESCATE el que tiene MENOR Sospecha en el track se sube primero.</li>
+<li>A: Asimilando/matando a todos menos un, yéndose de la base solo o con gente.</li>
+</ul>
+<h1 id="fases">FASES</h1>
+<h2 id="1-condiciones-climatol%C3%B3gicas-pag-6"><em>1. Condiciones climatológicas (pag 6):</em></h2>
+<p>Líder lanza el dado y define el clima. Si el dado estaba en la <em>Estación Meterológica</em> (por acción de la ubicación) <strong>puede quedarse con el nuevo resultado o con el anterior</strong>. IMPORTANTE: si el SOS ha sido lanzado, se mueve el HELICOPTERO DE RESCATE tantas casillas como diga.</p>
+<h2 id="2-mantenimiento-de-la-base-y-avance-del-helic%C3%B3ptero-de-rescate-pag-6"><em>2. Mantenimiento de la base y avance del helicóptero de rescate (pag 6):</em></h2>
+<p>Se consume combustible en <em>Generador</em> y <em>Calderas</em> según clima (ver 1). Si no se puede o no quedan suficientes se quitan todas y las localizaciones sufren daños igual a lo que falte hasta el máximo de su localización.</p>
+<h2 id="3-acciones-de-ae-pag-7"><em>3. Acciones de AE (pag 7):</em></h2>
+<p>El jugador alienígena escoge hasta 4 localizaciones bocabajo y decide cuanta fuerza alienígena pone (mínimo uno de un total de cuatro).</p>
+<h2 id="4-robar-cartas-de-acci%C3%B3n-y-jugar-acciones-de-personaje-pag8"><em>4. Robar cartas de acción y jugar acciones de personaje (pag.8)</em>:</h2>
+<p>Cada jugador <strong>roba</strong> cartas de acción hasta tener su tope (3 o 2 si no hay alimentos). Cuando no queden se baraja el descarte. Líder coge <strong>una y sin mirarla la coloca en la hoja de líder</strong>.</p>
+<h3 id="41-movimiento-de-personaje-y-planificaci%C3%B3n-de-acciones"><em>4.1 Movimiento de personaje y planificación de acciones</em>:</h3>
+<p>Empieza el de la izquierda del Líder. Cada jugador <strong>debe</strong> moverse a otra localización y se pone una carta de acción de su mano* en el montón de Líder (<em>Cartas Activas</em>). No se puede decir exactamente qué se pone, sólo info vaga. Si en la localización está la ficha de líder, se la queda y pasa a serlo el siguiente turno.</p>
+<p><strong>IMPORTANTE</strong>: si está en <strong>Oscuridad</strong> (ficha de Fallo Eléctrico en <em>Generador</em>) se roba una carta del de la derecha y se pone en el montón.</p>
+<p>En <em>Dormitorio</em> puedes tumbar tu personaje, descartar todas tus cartas y robar el mismo número. Baraja el descarte con el mazo.</p>
+<p><strong>Encuentros:</strong> se resuelven en esta fase.</p>
+<p>*Alternativamente, el jugador puede descartarse de <strong>toda</strong> su mano, coger la primera carta del Mazo de Acción, mirarla, y ponerla <strong>obligatoriamente</strong> en Cartas Activas bocabajo.</p>
+<h3 id="42-ejecutar-las-acciones-de-personaje"><em>4.2 Ejecutar las acciones de personaje</em>:</h3>
+<p><strong>ANTES</strong> de resolver cartas, un H puede destruir una ubicación para calentar la base. Líder <strong>debe</strong> estar de acuerdo:</p>
+<ul>
+<li>Descartar la primera Carta Activa bocabajo + Molotov/dinamita o carga de lanzallamas.</li>
+<li>Descartar carta de ubicación y poner ficha de fuego.</li>
+<li>Tumbar al H.</li>
+<li>Track de congelación a cero.</li>
+</ul>
+<p><strong>ACCION DE MATAR A</strong>:</p>
+<ul>
+<li>Descartar la primera Carta Activa bocabajo + Molotov/dinamita o carga de lanzallamas.</li>
+<li>A huye y se descarta una ficha FA.</li>
+<li>Tumbar al H.</li>
+</ul>
+<p>Líder coge las Cartas de Acción, las baraja y <strong>debe</strong> jugar al menos una. Elige un H y resuelve la accón de la carta según ubic (ver ubics). Una vez resuelta, se tumba el H y no puede recibir acciones.</p>
+<p><strong>Bonificación de cooperación</strong>: el resto de los H de la ubicación pueden ejecutar la acción de USAR o REPARAR (la que se haya usado) si tiene el icono de fuerza y sólo se tumba el que recibió la acción.</p>
+<p>Si la acción <strong>no se puede resolver</strong> (ej: no hay nada que reparar) la carta debe asignarse a un H y tumbarlo.</p>
+<p>En última instancia Líder escoge quién hace la acción y si se continúa mostrando cartas. El resto se descartan bocabajo.</p>
+<h2 id="5-sala-de-recreativos-y-acusaciones-pag-14"><em>5. Sala de recreativos y acusaciones (pag 14):</em></h2>
+<p><strong>IMPORTANTE</strong>: si hay H con su Ficha de Sospecha en <strong>verde</strong> no pueden ser votados, son inocentes.</p>
+<ul>
+<li>Los H pueden intercambiar objetos y/o armas.</li>
+<li>Acusaciones: líder cuenta hasta tres y todos los que quieran señalan a su sospechoso. Su ficha de sospecha avanza <strong>un punto por cada señal</strong>.</li>
+<li>Los A puede revelarse en esta fase.</li>
+</ul>
+<h2 id="6-tests-pag-14"><em>6. Tests (pag 14):</em></h2>
+<p>Dos tipos: máximo uno de cada tipo por fase. El H objetivo muestra su rol al acabar.</p>
+<ul>
+<li>TEST A: de sangre. Se hace sobre el H con el track de Sospecha <strong>más adelantado</strong>.</li>
+<li>TEST B: fuego. Se necesita del Objeto Cable y el Lanzallamas. Se puede hacer sobre cualquier H.</li>
+</ul>
+<p>Positivo: pasa a ser AE.
+Negativo: pasa al puesto verde en el track de sospecha.</p>
+<h2 id="7-consumici%C3%B3n-de-alimentos-pag-16"><em>7. Consumición de Alimentos (pag 16):</em></h2>
+<p>Se descartan todas las Fichas de Alinmento de la cocina (independientemente del número de jugadores). Si no hubiera comida en la cocina, se descartan auto 4 de la despensa. Si no queda en ningún sitio: -1 a la mano máxima de cartas.</p>
+<h2 id="8-movimiento-de-perros-y-l%C3%ADderpag-16"><em>8. Movimiento de perros y líder(pag 16):</em></h2>
+<p>Se reparten los perros que haya según las cartas de localización. Si sale la Perrera se liberan todos los que estén encerrados (opcional en primeras partidas). Si la ficha de Líder se ha cogido, se pasa la tarjeta.</p>
+<h1 id="encuentros-p%C3%A1g-8">ENCUENTROS (pág 8)</h1>
+<p>Una vez todos hayan jugado su turno se comprueban si hay Encuentro en cada ubicación: 2+ jugadores, 1+ + perro y/o Alienígena(s) Expuesto(s).</p>
+<p>Orden: AEs &gt; resto.</p>
+<ol>
+<li>AEs: si está expuesto, revela las cartas del punto 3 y pone los bichitos. Si está solo puede sabotear la ubicación (ver SECCIONES) sino se resuelve lo siguiente:</li>
+</ol>
+<ul>
+<li>AE &lt; H: AE huye</li>
+<li>AE &gt; H: Asimila un S. Si lo hace, FA de 1 en la localización. El resto escapa a la zona recreativa. Si no asimila, daña la ubicación.</li>
+<li>AE = H: todos se tumban</li>
+</ul>
+<ol start="2">
+<li>Si se tiene un arma puede evitarse el Encuentro con uno de los <strong>entes</strong> que está en su ubicación: Pistolas (infintos usos), CaC (exilia la carta), Lanzallamas (gasta una carga). Si hay más de un <strong>ente</strong> se resolverá el Encuentro con los que queden.</li>
+</ol>
+<p>Combinatoria:</p>
+<ul>
+<li>H - P = 0: Prueba de contagio.</li>
+<li>H - P &gt; 0: se encierra al perro en la perrera. Se resuelve el encuentro entre Hs.</li>
+<li>H &gt;= 2: Encuentro entre todos.</li>
+</ul>
+<p>Cada uno coge 2 de 3 Fichas de Contagio que correspondan a su rol. En H forzado a 2H, A pueden escoger combinatoria.</p>
+<p><strong>IMPORTANTE</strong>: si hay H tiene su Ficha de Sospecha en <strong>verde</strong> no pone sus fichas de contagio para que las miren, es inocente.</p>
+<h1 id="pruebas">PRUEBAS</h1>
+<p>Prueba de Contagio:</p>
+<ul>
+<li>P: de bolsa violeta se saca un token y se mira, adapta el rol que tengas al resultado. Vuelve a la bolsa.</li>
+<li>H: cada uno mira <strong>una</strong> Ficha de Contagio del otro y se adapta su rol (aunque no cambie). Cada jugador escoge cual mirar.</li>
+</ul>
+<p>Cada implicado sube en uno el track de Sospecha. Independientemente del resultado se <strong>Reajustan las Cartas de Rol</strong>.</p>
+<h1 id="exponerte-como-alien%C3%ADgena">EXPONERTE COMO ALIENÍGENA.</h1>
+<p>Todos los AE controlan el mazo de ubicación. Descarta todas sus cartas, fichas y si es Líder pasa al de la izquierda. Todos controlan ahora el mazo de Localizaciones y la fuerza alienígena (la mitad de jugadores). A partir del primero, cada AE extra o S asimilado añade uno de FA.</p>
+<h1 id="ubicaciones">UBICACIONES</h1>
+<p>Se elimina &quot;Sala de&quot; para abreviar. <strong>Verdes</strong> V: 3H* + AE + P. <strong>Azul</strong> A: Sin límite de H. <strong>Morado</strong> M: P y AE.
+*Sin límite cuando se escapa.</p>
+<p>Sólo en Estación Meterológica pone el FC donde quiere procedente del Almacén.</p>
+<table>
+<thead>
+<tr>
+<th>Ubic</th>
+<th style="text-align:center">Color</th>
+<th style="text-align:center">Uso</th>
+<th style="text-align:center">Sabotaje Carta</th>
+<th style="text-align:center">Sabotaje Alien</th>
+<th style="text-align:center">Reparación</th>
+<th style="text-align:center">Boni Coop</th>
+<th style="text-align:center">Destruible</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Almacén</td>
+<td style="text-align:center">V</td>
+<td style="text-align:center">2C Objeto, devuelve. Oculto</td>
+<td style="text-align:center">Exilia 1 C sin mirar</td>
+<td style="text-align:center">Exilia F C sin mirar</td>
+<td style="text-align:center">-</td>
+<td style="text-align:center">N</td>
+<td style="text-align:center">N</td>
+</tr>
+<tr>
+<td>Armería</td>
+<td style="text-align:center">V</td>
+<td style="text-align:center">2C arma, devuelve 1 Oculta - Lanzallamas</td>
+<td style="text-align:center">Exilia 1 C sin mirar</td>
+<td style="text-align:center">Exilia F C sin mirar</td>
+<td style="text-align:center">-</td>
+<td style="text-align:center">N</td>
+<td style="text-align:center">N</td>
+</tr>
+<tr>
+<td>Caldera</td>
+<td style="text-align:center">V</td>
+<td style="text-align:center">1FC de AL</td>
+<td style="text-align:center">+1D</td>
+<td style="text-align:center">+F D</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center">S</td>
+<td style="text-align:center">S</td>
+</tr>
+<tr>
+<td>Cobertizo(Mr.Quitanieves)</td>
+<td style="text-align:center">V</td>
+<td style="text-align:center">+1FC RE o E con llaves y sin daño</td>
+<td style="text-align:center">+1D</td>
+<td style="text-align:center">+F D</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center">S</td>
+<td style="text-align:center">N</td>
+</tr>
+<tr>
+<td>Cocina y Despensa</td>
+<td style="text-align:center">V</td>
+<td style="text-align:center">+2SPM del Almacen</td>
+<td style="text-align:center">-2 SPM</td>
+<td style="text-align:center">-2*F SPM</td>
+<td style="text-align:center">-</td>
+<td style="text-align:center">N</td>
+<td style="text-align:center">S*</td>
+</tr>
+<tr>
+<td>Dormitorio</td>
+<td style="text-align:center">A</td>
+<td style="text-align:center">Descarta N cartas, <strong>busca cualquier carta hasta</strong> N. Tumba H</td>
+<td style="text-align:center">-</td>
+<td style="text-align:center">-</td>
+<td style="text-align:center">-</td>
+<td style="text-align:center">-</td>
+<td style="text-align:center">-</td>
+</tr>
+<tr>
+<td>Estación metereológica</td>
+<td style="text-align:center">V</td>
+<td style="text-align:center">Tira DC (se queda aquí) +1FC AL  Cualquier Lugar</td>
+<td style="text-align:center">-1FC AL</td>
+<td style="text-align:center">-F FC AL</td>
+<td style="text-align:center">-</td>
+<td style="text-align:center">N</td>
+<td style="text-align:center">N</td>
+</tr>
+<tr>
+<td>Generador</td>
+<td style="text-align:center">V</td>
+<td style="text-align:center">+1 FC de AL, 2D = Ficha Fallo Electrico</td>
+<td style="text-align:center">+1D</td>
+<td style="text-align:center">+F D</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center">S</td>
+<td style="text-align:center">N</td>
+</tr>
+<tr>
+<td>Helicóptero de la Base</td>
+<td style="text-align:center">V</td>
+<td style="text-align:center">+1 FC RE o E con llaves y sin daño</td>
+<td style="text-align:center">+1D</td>
+<td style="text-align:center">+F D</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center">S</td>
+<td style="text-align:center">N</td>
+</tr>
+<tr>
+<td>Jaula</td>
+<td style="text-align:center">M</td>
+<td style="text-align:center">Encierra P, si hay 1 aqui poned C U</td>
+<td style="text-align:center">-</td>
+<td style="text-align:center">-</td>
+<td style="text-align:center">-</td>
+<td style="text-align:center">-</td>
+<td style="text-align:center">-</td>
+</tr>
+<tr>
+<td>Laboratorio</td>
+<td style="text-align:center">V</td>
+<td style="text-align:center">Robas 1 FL</td>
+<td style="text-align:center">-1 FL VERDE</td>
+<td style="text-align:center">-FL*F</td>
+<td style="text-align:center">-</td>
+<td style="text-align:center">S</td>
+<td style="text-align:center">N</td>
+</tr>
+<tr>
+<td>Radio</td>
+<td style="text-align:center">V</td>
+<td style="text-align:center">Reparada = SOS (usar)</td>
+<td style="text-align:center">+1D</td>
+<td style="text-align:center">+F D</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center">S</td>
+<td style="text-align:center">N</td>
+</tr>
+<tr>
+<td>Recreativos</td>
+<td style="text-align:center">A</td>
+<td style="text-align:center">Votaciones e intercambios</td>
+<td style="text-align:center">-</td>
+<td style="text-align:center">-</td>
+<td style="text-align:center">-</td>
+<td style="text-align:center">-</td>
+<td style="text-align:center">-</td>
+</tr>
+</tbody>
+</table>
+<p>*Cuando no queda SPM</p>
+<h2 id="terminolog%C3%ADa">Terminología:</h2>
+<ul>
+<li>A: Alienígena encubierto.</li>
+<li>AG: Acción gratuíta (se ejecuta en tu ubicación y no consume acción).</li>
+<li>AE: Alienígena Expuesto. AEs plural.</li>
+<li>AL: Almacén</li>
+<li>C: Cartas.</li>
+<li>CaC: Armas cuerpo a cuerpo</li>
+<li>Cartas Activas: cartas que están en el montón de Líder.</li>
+<li>D: Daños.</li>
+<li>DC: Dado de Clima.</li>
+<li>E: Escapar</li>
+<li>Expuesto: jugador que, voluntariamente o no (test), ha revelado su rol.</li>
+<li>F: Fuerza del AE en una ubicación.</li>
+<li>FA: Fuerza alienígena.</li>
+<li>FC: Ficha Combustible.</li>
+<li>FL: Ficha laboratorio TEST A.</li>
+<li>H: humano.</li>
+<li>Oscuridad: en fase 4 en vez de escoger carta de acción se coge una aleatoria del jugador a la derecha y se pone frente a Líder.</li>
+<li>P: perro</li>
+<li>RE: Reserva Externa. Caja fuera del juego (fuera del complejo), no en Almacén</li>
+<li>Reajustar Cartas de Rol: Coge su rol (el que está debajo de su carta) y el otro, los baraja, hace fantasía y deja el correcto debajo.</li>
+<li>S: Seres (perros y humanos o alienígenas encubiertos).</li>
+<li>SPM: Fichas Comida</li>
+<li>UbiUc: ubicación.</li>
+</ul>
+
+</body>
+</html>

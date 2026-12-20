@@ -171,7 +171,7 @@ Sólo en Estación Meterológica pone el FC donde quiere procedente del Almacén
 
 
 ## Terminología: 
-- A: Alienígena encubierto.
+- A: Alienígena Encubierto.
 - AG: Acción gratuíta (se ejecuta en tu ubicación y no consume acción).
 - AE: Alienígena Expuesto. AEs plural.
 - AL: Almacén
